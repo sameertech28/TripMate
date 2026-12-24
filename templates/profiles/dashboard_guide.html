@@ -1,0 +1,79 @@
+{% extends "layouts/app_shell.html" %}
+
+{% block app_content %}
+<div class="tm-greeting-row">
+  <div>
+    <h2 class="tm-greeting-title">{{ user_dto.display_name }}</h2>
+    <p class="tm-greeting-sub">Guide workspace — manage your listing, daily rates, and booking requests.</p>
+  </div>
+  {% if user_dto.is_verified %}
+  <span class="tm-badge tm-badge--verified">
+    {% include "partials/_icon.html" with name="shield" size=14 %}
+    Verified
+  </span>
+  {% else %}
+  <span class="tm-badge tm-badge--warn">Pending verification</span>
+  {% endif %}
+</div>
+
+<section class="tm-kpi-grid tm-kpi-grid--4" aria-label="Guide overview">
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">{% include "partials/_icon.html" with name="list" size=20 %}</span>
+      <span class="tm-kpi-card__label">Pending requests</span>
+    </div>
+    <div class="tm-kpi-card__val">0</div>
+    <div class="tm-kpi-card__hint">Awaiting review</div>
+  </article>
+
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">{% include "partials/_icon.html" with name="calendar" size=20 %}</span>
+      <span class="tm-kpi-card__label">Days booked</span>
+    </div>
+    <div class="tm-kpi-card__val">0</div>
+    <div class="tm-kpi-card__hint">This month</div>
+  </article>
+
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">{% include "partials/_icon.html" with name="wallet" size=20 %}</span>
+      <span class="tm-kpi-card__label">Deposits held</span>
+    </div>
+    <div class="tm-kpi-card__val">NPR 0</div>
+    <div class="tm-kpi-card__hint">Released after confirmation</div>
+  </article>
+
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">{% include "partials/_icon.html" with name="star" size=20 %}</span>
+      <span class="tm-kpi-card__label">Rating</span>
+    </div>
+    <div class="tm-kpi-card__val">{{ user_dto.trust_score }} of 5</div>
+    <div class="tm-kpi-card__hint">From {{ user_dto.rating_count }} ratings</div>
+  </article>
+</section>
+
+<section class="tm-home-panels">
+  <article class="tm-card tm-panel">
+    <div class="tm-panel__head">
+      <h3 class="tm-panel__title">Booking requests</h3>
+    </div>
+    <div class="tm-empty-state">
+      <h4>No guide requests yet</h4>
+      <p>Once your guide licence is verified and your listing is published, booking requests will appear here.</p>
+    </div>
+  </article>
+
+  <article class="tm-card tm-panel">
+    <div class="tm-panel__head">
+      <h3 class="tm-panel__title">When you are paid</h3>
+    </div>
+    <div class="tm-sub-card">
+      <p style="font-size:14px; color:var(--tm-muted-text); line-height:1.55;">
+        The deposit is held by TripMate. It is released to you after the traveller confirms the completed tour.
+      </p>
+    </div>
+  </article>
+</section>
+{% endblock %}

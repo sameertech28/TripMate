@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Something went wrong — TripMate{% endblock %}
+
+{% block body %}
+<main style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px;">
+  <article class="tm-card tm-panel" style="max-width:520px; width:100%; text-align:center;">
+    <span class="tm-badge tm-badge--bad" style="margin-bottom:16px;">500 Server Error</span>
+    <h1 style="font-size:36px; margin-bottom:12px;">Something went wrong</h1>
+    <p style="color:var(--tm-muted-text); margin-bottom:28px;">
+      We could not complete your request right now. Please try again in a moment.
+    </p>
+    <a href="/" class="tm-btn tm-btn--primary">Back to home</a>
+  </article>
+</main>
+{% endblock %}

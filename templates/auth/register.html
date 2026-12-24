@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}Create your account — TripMate{% endblock %}
+
+{% block body %}
+<div class="tm-auth-layout">
+  {% include "auth/_auth_aside.html" %}
+
+  <main class="tm-auth-main">
+    <div class="tm-auth-box">
+      <h1 class="tm-auth-box__title">Create your account</h1>
+      <p class="tm-auth-box__subtitle">Choose how you will use TripMate.</p>
+
+      {% if general_error %}
+      <div class="tm-alert tm-alert--error" role="alert">{{ general_error }}</div>
+      {% endif %}
+
+      <form method="post" action="{% url 'auth:register' %}" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="role" id="id_role" value="{{ form_data.role }}">
+
+        <div>
+          <span class="tm-label">I am a</span>
+          <div class="tm-role-grid" role="group" aria-label="Account role">
+            {% for role_opt in roles %}
+            <button
+              type="button"
+              class="tm-role-btn {% if form_data.role == role_opt.value %}is-selected{% endif %}"
+              data-role-option="{{ role_opt.value }}"
+              aria-pressed="{% if form_data.role == role_opt.value %}true{% else %}false{% endif %}"
+            >
+              {{ role_opt.label }}
+            </button>
+            {% endfor %}
+          </div>
+          {% if field_errors.role %}
+          <div class="tm-field__error" style="margin-top:-14px; margin-bottom:14px;">{{ field_errors.role }}</div>
+          {% endif %}
+        </div>
+
+        <div class="tm-field">
+          <label for="id_username" class="tm-label">Username</label>
+          <input
+            id="id_username"
+            name="username"
+            type="text"
+            class="tm-input {% if field_errors.username %}tm-input--error{% endif %}"
+            placeholder="Choose a username"
+            value="{{ form_data.username }}"
+            autocomplete="username"
+            required
+          >
+          {% if field_errors.username %}
+          <span class="tm-field__error">{{ field_errors.username }}</span>
+          {% endif %}
+        </div>
+
+        <div class="tm-field">
+          <label for="id_email" class="tm-label">Email</label>
+          <input
+            id="id_email"
+            name="email"
+            type="email"
+            class="tm-input {% if field_errors.email %}tm-input--error{% endif %}"
+            placeholder="you@example.com"
+            value="{{ form_data.email }}"
+            autocomplete="email"
+            required
+          >
+          {% if field_errors.email %}
+          <span class="tm-field__error">{{ field_errors.email }}</span>
+          {% endif %}
+        </div>
+
+        <div class="tm-field">
+          <label for="id_password" class="tm-label">Password</label>
+          <div class="tm-input-wrap">
+            <input
+              id="id_password"
+              name="password"
+              type="password"
+              class="tm-input tm-input--with-toggle {% if field_errors.password %}tm-input--error{% endif %}"
+              placeholder="At least 8 characters"
+              autocomplete="new-password"
+              required
+            >
+            <button
+              type="button"
+              class="tm-password-toggle"
+              data-toggle-password="id_password"
+              aria-label="Show password"
+            >
+              {% include "partials/_icon.html" with name="eye" size=18 %}
+            </button>
+          </div>
+          {% if field_errors.password %}
+          <span class="tm-field__error">{{ field_errors.password }}</span>
+          {% endif %}
+        </div>
+
+        <label class="tm-checkbox-row" for="id_terms_accepted">
+          <input
+            id="id_terms_accepted"
+            name="terms_accepted"
+            type="checkbox"
+            class="tm-checkbox"
+            {% if form_data.terms_accepted %}checked{% endif %}
+          >
+          <span>I agree to the terms and privacy policy</span>
+        </label>
+        {% if field_errors.terms_accepted %}
+        <div class="tm-field__error" style="margin-top:-18px; margin-bottom:18px;">{{ field_errors.terms_accepted }}</div>
+        {% endif %}
+
+        <button type="submit" class="tm-btn tm-btn--primary tm-btn--lg tm-btn--full">
+          Create account
+        </button>
+      </form>
+
+      <p class="tm-auth-footer-link">
+        Already have an account? <a href="{% url 'auth:login' %}">Log in</a>
+      </p>
+    </div>
+  </main>
+</div>
+{% endblock %}

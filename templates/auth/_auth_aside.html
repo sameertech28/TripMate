@@ -1,0 +1,31 @@
+<aside class="tm-auth-aside">
+  <div>
+    <a href="{% url 'profiles:landing' %}">
+      {% include "partials/_logo.html" with light=True %}
+    </a>
+  </div>
+
+  <div class="tm-auth-aside__content">
+    <h2 class="tm-auth-aside__title">Trusted trips start with trusted people.</h2>
+    <p class="tm-auth-aside__subtitle">
+      Every traveller, hotel and guide is checked by an admin before they get full access.
+    </p>
+
+    <div class="tm-auth-aside__cards">
+      <div class="tm-trust-pill">
+        <span style="color: var(--tm-baby-blue); display:inline-flex;">
+          {% include "partials/_icon.html" with name="shield" size=22 %}
+        </span>
+        <span>Deposits are held until you confirm</span>
+      </div>
+      <div class="tm-trust-pill">
+        <span style="color: var(--tm-baby-blue); display:inline-flex;">
+          {% include "partials/_icon.html" with name="star" size=22 %}
+        </span>
+        <span>Ratings are shown after both sides submit</span>
+      </div>
+    </div>
+  </div>
+
+  <div></div>
+</aside>

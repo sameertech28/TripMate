@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Page not found — TripMate{% endblock %}
+
+{% block body %}
+<main style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px;">
+  <article class="tm-card tm-panel" style="max-width:520px; width:100%; text-align:center;">
+    <span class="tm-badge tm-badge--warn" style="margin-bottom:16px;">404 Not Found</span>
+    <h1 style="font-size:36px; margin-bottom:12px;">Page not found</h1>
+    <p style="color:var(--tm-muted-text); margin-bottom:28px;">
+      The page you are looking for does not exist or may have been moved.
+    </p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <a href="{{ home_url|default:'/' }}" class="tm-btn tm-btn--primary">Back to home</a>
+      <a href="{% url 'profiles:landing' %}" class="tm-btn tm-btn--secondary">Landing page</a>
+    </div>
+  </article>
+</main>
+{% endblock %}
