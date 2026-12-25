@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: tripmate
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python src/manage.py collectstatic --noinput && python src/manage.py migrate
+    startCommand: gunicorn --chdir src core.config.wsgi:application
+    envVars:
+      - key: DJANGO_ENV
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: COOKIE_SECURE
+        value: "True"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false

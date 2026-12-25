@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}{{ page_title }} — TripMate{% endblock %}
+
+{% block body %}
+<div class="tm-app-shell">
+  <aside class="tm-sidebar" aria-label="Primary navigation">
+    <div>
+      <div class="tm-sidebar__logo">
+        <a href="{% url 'profiles:landing' %}">
+          {% include "partials/_logo.html" with light=False %}
+        </a>
+      </div>
+      <nav class="tm-nav-list">
+        {% for item in nav_items %}
+        <a href="{{ item.url }}" class="tm-nav-item {% if item.active %}is-active{% endif %}">
+          {% include "partials/_icon.html" with name=item.icon size=20 %}
+          <span>{{ item.label }}</span>
+        </a>
+        {% endfor %}
+      </nav>
+    </div>
+
+    <div class="tm-sidebar__user-card">
+      <div class="tm-sidebar__user-meta">
+        <a href="{% url 'profiles:profile_detail' slug=user_dto.slug %}" style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <span class="tm-avatar tm-avatar--sm">{{ user_dto.initials }}</span>
+          <div style="min-width: 0;">
+            <div class="tm-sidebar__user-name">{{ user_dto.display_name }}</div>
+            <div class="tm-sidebar__user-role">{{ user_dto.role_label }}</div>
+          </div>
+        </a>
+      </div>
+      <form method="post" action="{% url 'auth:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="tm-logout-icon-btn" title="Log out" aria-label="Log out">
+          {% include "partials/_icon.html" with name="logout" size=18 %}
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="tm-app-main">
+    <header class="tm-topbar">
+      <div class="tm-topbar__left">
+        <button type="button" class="tm-mobile-menu-btn" data-sidebar-toggle aria-label="Toggle menu">
+          {% include "partials/_icon.html" with name="list" size=18 %}
+        </button>
+        <h1 class="tm-topbar__title">{{ page_title }}</h1>
+      </div>
+
+      <div class="tm-topbar__right">
+        <div class="tm-search-pill">
+          {% include "partials/_icon.html" with name="search" size=18 %}
+          <input type="search" placeholder="Search" aria-label="Search TripMate">
+        </div>
+        <button type="button" class="tm-bell-btn" aria-label="Notifications" title="Notifications">
+          {% include "partials/_icon.html" with name="bell" size=18 %}
+          <span class="tm-bell-dot" aria-hidden="true"></span>
+        </button>
+        <span class="tm-avatar tm-avatar--md" title="{{ user_dto.display_name }}">{{ user_dto.initials }}</span>
+      </div>
+    </header>
+
+    <main class="tm-content">
+      {% block app_content %}{% endblock %}
+    </main>
+  </div>
+</div>
+{% endblock %}

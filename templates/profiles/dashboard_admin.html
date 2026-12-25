@@ -1,0 +1,61 @@
+{% extends "layouts/app_shell.html" %}
+
+{% block app_content %}
+<div class="tm-greeting-row">
+  <div>
+    <h2 class="tm-greeting-title">Admin overview</h2>
+    <p class="tm-greeting-sub">Role-protected administrator console for user verification and moderation.</p>
+  </div>
+  <span class="tm-badge tm-badge--verified">
+    {% include "partials/_icon.html" with name="shield" size=14 %}
+    Admin access
+  </span>
+</div>
+
+<section class="tm-kpi-grid tm-kpi-grid--4" aria-label="Platform overview">
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">{% include "partials/_icon.html" with name="users" size=20 %}</span>
+      <span class="tm-kpi-card__label">Account role</span>
+    </div>
+    <div class="tm-kpi-card__val">Admin</div>
+    <div class="tm-kpi-card__hint">{{ user_dto.email }}</div>
+  </article>
+
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">{% include "partials/_icon.html" with name="shield" size=20 %}</span>
+      <span class="tm-kpi-card__label">Pending verification</span>
+    </div>
+    <div class="tm-kpi-card__val">0</div>
+    <div class="tm-kpi-card__hint">Document review queue</div>
+  </article>
+
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">{% include "partials/_icon.html" with name="list" size=20 %}</span>
+      <span class="tm-kpi-card__label">Bookings this month</span>
+    </div>
+    <div class="tm-kpi-card__val">0</div>
+    <div class="tm-kpi-card__hint">Confirmed stays &amp; guides</div>
+  </article>
+
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">{% include "partials/_icon.html" with name="image" size=20 %}</span>
+      <span class="tm-kpi-card__label">Reported posts</span>
+    </div>
+    <div class="tm-kpi-card__val">0</div>
+    <div class="tm-kpi-card__hint">Content moderation</div>
+  </article>
+</section>
+
+<article class="tm-card tm-panel">
+  <div class="tm-panel__head">
+    <h3 class="tm-panel__title">Verification &amp; moderation</h3>
+  </div>
+  <p style="color:var(--tm-muted-text); font-size:15px;">
+    There are no verification requests or reported posts pending right now.
+  </p>
+</article>
+{% endblock %}

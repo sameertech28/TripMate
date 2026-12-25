@@ -1,0 +1,114 @@
+{% extends "layouts/app_shell.html" %}
+
+{% block app_content %}
+<div class="tm-greeting-row">
+  <div>
+    <h2 class="tm-greeting-title">{{ greeting }}, {{ user_dto.display_name }}</h2>
+    <p class="tm-greeting-sub">Here is what is happening with your trip.</p>
+  </div>
+  {% if user_dto.is_verified %}
+  <span class="tm-badge tm-badge--verified">
+    {% include "partials/_icon.html" with name="shield" size=14 %}
+    Verified
+  </span>
+  {% else %}
+  <span class="tm-badge tm-badge--warn">Pending verification</span>
+  {% endif %}
+</div>
+
+{% if not user_dto.is_verified %}
+<div class="tm-verify-banner">
+  <div class="tm-verify-banner__left">
+    <span class="tm-icon-box tm-icon-box--sm">
+      {% include "partials/_icon.html" with name="shield" size=20 %}
+    </span>
+    <div>
+      <div style="font-weight:600; font-size:15px;">Verify your profile to unlock full access</div>
+      <div style="font-size:13px; color:var(--tm-muted-text);">
+        Until you are verified by an admin, you cannot post, list services, or make bookings.
+      </div>
+    </div>
+  </div>
+  <a href="/coming-soon/profile/" class="tm-btn tm-btn--secondary tm-btn--sm">Profile</a>
+</div>
+{% endif %}
+
+<section class="tm-kpi-grid" aria-label="Trip summary">
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">
+        {% include "partials/_icon.html" with name="calendar" size=20 %}
+      </span>
+      <span class="tm-kpi-card__label">Next trip</span>
+    </div>
+    <div class="tm-kpi-card__val">Not set</div>
+    <div class="tm-kpi-card__hint">No upcoming trip planned</div>
+  </article>
+
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">
+        {% include "partials/_icon.html" with name="star" size=20 %}
+      </span>
+      <span class="tm-kpi-card__label">Trust score</span>
+    </div>
+    <div class="tm-kpi-card__val">
+      {% if user_dto.rating_count > 0 %}{{ user_dto.trust_score }} of 5{% else %}0.0 of 5{% endif %}
+    </div>
+    <div class="tm-kpi-card__hint">From {{ user_dto.rating_count }} ratings</div>
+  </article>
+
+  <article class="tm-card tm-kpi-card">
+    <div class="tm-kpi-card__head">
+      <span class="tm-icon-box tm-icon-box--sm">
+        {% include "partials/_icon.html" with name="wallet" size=20 %}
+      </span>
+      <span class="tm-kpi-card__label">Deposit held</span>
+    </div>
+    <div class="tm-kpi-card__val">NPR 0</div>
+    <div class="tm-kpi-card__hint">Released after you confirm</div>
+  </article>
+</section>
+
+<section class="tm-home-panels">
+  <article class="tm-card tm-panel">
+    <div class="tm-panel__head">
+      <h3 class="tm-panel__title">Your best matches</h3>
+      <a href="/coming-soon/matches/" class="tm-panel__link">See all</a>
+    </div>
+    <div class="tm-empty-state">
+      <h4>No companion matches yet</h4>
+      <p>
+        Add your trip plan, dates, and interests to see compatible travellers ranked by match score.
+      </p>
+    </div>
+  </article>
+
+  <article class="tm-card tm-panel">
+    <div class="tm-panel__head">
+      <h3 class="tm-panel__title">Upcoming bookings</h3>
+    </div>
+    <div class="tm-empty-state">
+      <h4>No bookings yet</h4>
+      <p>
+        Your hotel and guide bookings with held deposits will appear here.
+      </p>
+    </div>
+  </article>
+</section>
+
+<section class="tm-ai-banner">
+  <div class="tm-ai-banner__left">
+    <span style="color: var(--tm-baby-blue); display:inline-flex; margin-top:4px;">
+      {% include "partials/_icon.html" with name="spark" size=26 %}
+    </span>
+    <div>
+      <h3 class="tm-ai-banner__title">Not sure where to stay?</h3>
+      <p class="tm-ai-banner__desc">
+        Ask the AI assistant. It answers from verified hotels and guides stored in TripMate.
+      </p>
+    </div>
+  </div>
+  <a href="/coming-soon/ai-assistant/" class="tm-btn tm-btn--primary">Ask the assistant</a>
+</section>
+{% endblock %}

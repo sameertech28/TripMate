@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Log in — TripMate{% endblock %}
+
+{% block body %}
+<div class="tm-auth-layout">
+  {% include "auth/_auth_aside.html" %}
+
+  <main class="tm-auth-main">
+    <div class="tm-auth-box">
+      <h1 class="tm-auth-box__title">Welcome back</h1>
+      <p class="tm-auth-box__subtitle">Log in to continue planning your trip.</p>
+
+      {% if general_error %}
+      <div class="tm-alert tm-alert--error" role="alert">{{ general_error }}</div>
+      {% endif %}
+
+      <form method="post" action="{% url 'auth:login' %}" novalidate>
+        {% csrf_token %}
+        {% if next_url %}
+        <input type="hidden" name="next" value="{{ next_url }}">
+        {% endif %}
+
+        <div class="tm-field">
+          <label for="id_email" class="tm-label">Email</label>
+          <input
+            id="id_email"
+            name="email"
+            type="email"
+            class="tm-input {% if field_errors.email %}tm-input--error{% endif %}"
+            placeholder="you@example.com"
+            value="{{ form_data.email }}"
+            autocomplete="email"
+            required
+          >
+          {% if field_errors.email %}
+          <span class="tm-field__error">{{ field_errors.email }}</span>
+          {% endif %}
+        </div>
+
+        <div class="tm-field">
+          <label for="id_password" class="tm-label">Password</label>
+          <div class="tm-input-wrap">
+            <input
+              id="id_password"
+              name="password"
+              type="password"
+              class="tm-input tm-input--with-toggle {% if field_errors.password %}tm-input--error{% endif %}"
+              placeholder="Your password"
+              autocomplete="current-password"
+              required
+            >
+            <button
+              type="button"
+              class="tm-password-toggle"
+              data-toggle-password="id_password"
+              aria-label="Show password"
+            >
+              {% include "partials/_icon.html" with name="eye" size=18 %}
+            </button>
+          </div>
+          {% if field_errors.password %}
+          <span class="tm-field__error">{{ field_errors.password }}</span>
+          {% endif %}
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-bottom:28px;">
+          <a href="{% url 'auth:forgot_password' %}" class="tm-forgot-link">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="tm-btn tm-btn--primary tm-btn--lg tm-btn--full">
+          Log in
+        </button>
+      </form>
+
+      <p class="tm-auth-footer-link">
+        New to TripMate? <a href="{% url 'auth:register' %}">Create an account</a>
+      </p>
+    </div>
+  </main>
+</div>
+{% endblock %}

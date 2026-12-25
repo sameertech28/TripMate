@@ -1,0 +1,12 @@
+{% extends "layouts/app_shell.html" %}
+
+{% block app_content %}
+<article class="tm-card tm-panel" style="max-width: 720px;">
+  <span class="tm-badge tm-badge--info" style="margin-bottom: 16px;">Coming soon</span>
+  <h2 style="font-size: 32px; margin-bottom: 10px;">{{ feature_meta.title }}</h2>
+  <p style="font-size: 15px; color: var(--tm-muted-text); margin-bottom: 24px; line-height: 1.6;">
+    {{ feature_meta.desc }}
+  </p>
+  <a href="{{ home_url }}" class="tm-btn tm-btn--primary">Back to dashboard</a>
+</article>
+{% endblock %}

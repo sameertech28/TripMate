@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Access restricted — TripMate{% endblock %}
+
+{% block body %}
+<main style="min-height:100vh; display:flex; align-items:center; justify-content:center; padding:32px;">
+  <article class="tm-card tm-panel" style="max-width:520px; width:100%; text-align:center;">
+    <span class="tm-badge tm-badge--bad" style="margin-bottom:16px;">403 Forbidden</span>
+    <h1 style="font-size:36px; margin-bottom:12px;">You do not have access to this page</h1>
+    <p style="color:var(--tm-muted-text); margin-bottom:28px;">
+      Signed in as <strong>{{ user_dto.display_name }}</strong> ({{ user_dto.role_label }}). This route is restricted to a different account role.
+    </p>
+    <a href="{{ home_url }}" class="tm-btn tm-btn--primary">Return to your dashboard</a>
+  </article>
+</main>
+{% endblock %}

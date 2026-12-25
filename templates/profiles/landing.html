@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}TripMate — Travel Nepal with people and places you can trust{% endblock %}
+
+{% block body %}
+<header class="tm-landing-header">
+  <div class="tm-container">
+    <nav class="tm-landing-nav" aria-label="Landing navigation">
+      <a href="{% url 'profiles:landing' %}">
+        {% include "partials/_logo.html" with light=False %}
+      </a>
+
+      <div class="tm-landing-nav__links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#trust">Trust</a>
+        <a href="#for-hotels-and-guides">For hotels and guides</a>
+      </div>
+
+      <div class="tm-landing-nav__actions">
+        {% if user_dto %}
+          <a href="{{ home_url }}" class="tm-btn tm-btn--primary tm-btn--sm">Go to dashboard</a>
+        {% else %}
+          <a href="{% url 'auth:login' %}" class="tm-btn tm-btn--secondary tm-btn--sm">Log in</a>
+          <a href="{% url 'auth:register' %}" class="tm-btn tm-btn--primary tm-btn--sm">Sign up</a>
+        {% endif %}
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="tm-container tm-hero">
+    <div>
+      <p class="tm-eyebrow">VERIFIED TRAVEL COMPANIONS AND BOOKINGS FOR NEPAL</p>
+      <h1 class="tm-hero__title">Travel Nepal with people and places you can trust.</h1>
+      <p class="tm-hero__subtitle">
+        Find companions who match your trip, book hotels and guides that an admin has checked,
+        and keep your deposit protected until the service is done.
+      </p>
+
+      <div class="tm-hero__ctas">
+        {% if user_dto %}
+          <a href="{{ home_url }}" class="tm-btn tm-btn--primary tm-btn--lg">Open your dashboard</a>
+        {% else %}
+          <a href="{% url 'auth:register' %}" class="tm-btn tm-btn--primary tm-btn--lg">Start your trip</a>
+        {% endif %}
+        <a href="#how-it-works" class="tm-btn tm-btn--secondary tm-btn--lg">How it works</a>
+      </div>
+
+      <div class="tm-hero__trust" id="trust">
+        <span class="tm-badge tm-badge--verified">
+          {% include "partials/_icon.html" with name="shield" size=14 %}
+          Verified
+        </span>
+        <span>Every user is checked before they can post, list or book.</span>
+      </div>
+    </div>
+
+    <div class="tm-hero__visual" aria-hidden="true">
+      <video
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+        disableremoteplayback
+        controlslist="nodownload nofullscreen noremoteplayback"
+        tabindex="-1"
+      >
+        <source src="{% static 'media/hero-nepal.mp4' %}" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="tm-container tm-section" id="how-it-works">
+    <p class="tm-eyebrow">HOW IT WORKS</p>
+    <h2 class="tm-section__heading">Four steps from first idea to finished trip</h2>
+
+    <div class="tm-steps-grid">
+      <article class="tm-card tm-step-card">
+        <span class="tm-step-num">1</span>
+        <h3>Get verified</h3>
+        <p>Upload a document. An admin checks it and gives you the verified badge.</p>
+      </article>
+      <article class="tm-card tm-step-card">
+        <span class="tm-step-num">2</span>
+        <h3>Find your people</h3>
+        <p>Matches are ranked by interests, style, dates and ratings.</p>
+      </article>
+      <article class="tm-card tm-step-card">
+        <span class="tm-step-num">3</span>
+        <h3>Book safely</h3>
+        <p>Choose a hotel or guide and pay a deposit that is held for you.</p>
+      </article>
+      <article class="tm-card tm-step-card">
+        <span class="tm-step-num">4</span>
+        <h3>Rate each other</h3>
+        <p>After the stay both sides rate, and ratings are shown together.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="tm-container tm-section" id="features">
+    <p class="tm-eyebrow">FEATURES</p>
+    <h2 class="tm-section__heading">Everything a trip needs in one place</h2>
+
+    <div class="tm-features-grid">
+      <article class="tm-card tm-feature-card">
+        <span class="tm-icon-box">{% include "partials/_icon.html" with name="users" size=22 %}</span>
+        <h3>Smart matching</h3>
+        <p>A score out of 100 from shared interests, travel style, dates and ratings.</p>
+      </article>
+      <article class="tm-card tm-feature-card">
+        <span class="tm-icon-box">{% include "partials/_icon.html" with name="chat" size=22 %}</span>
+        <h3>Real-time chat</h3>
+        <p>Message one person or a whole trip group, with history saved.</p>
+      </article>
+      <article class="tm-card tm-feature-card">
+        <span class="tm-icon-box">{% include "partials/_icon.html" with name="spark" size=22 %}</span>
+        <h3>AI assistant</h3>
+        <p>Ask questions and get answers from real hotels and guides.</p>
+      </article>
+      <article class="tm-card tm-feature-card">
+        <span class="tm-icon-box">{% include "partials/_icon.html" with name="wallet" size=22 %}</span>
+        <h3>Held deposits</h3>
+        <p>Pay by eSewa or Khalti. The deposit is released after you confirm.</p>
+      </article>
+      <article class="tm-card tm-feature-card">
+        <span class="tm-icon-box">{% include "partials/_icon.html" with name="image" size=22 %}</span>
+        <h3>Community feed</h3>
+        <p>Share photos and follow travellers, filtered by place and interest.</p>
+      </article>
+      <article class="tm-card tm-feature-card">
+        <span class="tm-icon-box">{% include "partials/_icon.html" with name="receipt" size=22 %}</span>
+        <h3>Expense split</h3>
+        <p>Log group costs, split them fairly and see who owes whom.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- For Hotels and Guides Dark Banner -->
+  <section class="tm-container" id="for-hotels-and-guides">
+    <div class="tm-dark-banner">
+      <div>
+        <p class="tm-eyebrow tm-dark-banner__eyebrow">FOR HOTELS AND GUIDES</p>
+        <h2 class="tm-dark-banner__title">Reach travellers who are ready to book</h2>
+        <p class="tm-dark-banner__text">
+          Get verified once, list your rooms or services, accept or decline requests,
+          and get paid after the traveller confirms.
+        </p>
+        <a href="{% url 'auth:register' %}?role=HOTEL" class="tm-btn tm-btn--primary">List your service</a>
+      </div>
+      <div class="tm-dark-banner__art">
+        <img src="{% static 'media/nepal-planning.jpg' %}" alt="Nepal travel map, journal, camera, and Himalayan view">
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="tm-container tm-cta-bottom">
+    <h2>Ready to plan your next trip?</h2>
+    <p>Create a free account and get verified in a few minutes.</p>
+    <a href="{% url 'auth:register' %}" class="tm-btn tm-btn--primary tm-btn--lg">Create account</a>
+  </section>
+</main>
+
+<footer class="tm-footer">
+  <div class="tm-container tm-footer__grid">
+    <div>
+      {% include "partials/_logo.html" with light=True %}
+      <p class="tm-footer__desc">
+        A verified travel companion and trip planning platform for Nepal. Final year project.
+      </p>
+    </div>
+    <div class="tm-footer__col">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#how-it-works">How it works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#trust">Trust</a></li>
+      </ul>
+    </div>
+    <div class="tm-footer__col">
+      <h4>Roles</h4>
+      <ul>
+        <li><a href="{% url 'auth:register' %}?role=TRAVELLER">Travellers</a></li>
+        <li><a href="{% url 'auth:register' %}?role=HOTEL">Hotels</a></li>
+        <li><a href="{% url 'auth:register' %}?role=GUIDE">Guides</a></li>
+      </ul>
+    </div>
+    <div class="tm-footer__col">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="mailto:support@tripmate.np">Contact</a></li>
+        <li><a href="#trust">Privacy</a></li>
+        <li><a href="#trust">Terms</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+{% endblock %}
