@@ -1,4 +1,4 @@
-/* TripMate UI interactions (role segmented selector, password toggle, mobile drawer) */
+/* TripMate UI interactions (role segmented selector, password toggle, profile chips, mobile drawer) */
 
 document.addEventListener("DOMContentLoaded", () => {
   // Role segmented selector on Register page
@@ -30,6 +30,25 @@ document.addEventListener("DOMContentLoaded", () => {
       toggleBtn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
     });
   });
+
+  // Interest chip pill checkboxes on Profile page
+  document.querySelectorAll("[data-chip-toggle] input[type='checkbox']").forEach((checkbox) => {
+    const label = checkbox.closest("[data-chip-toggle]");
+    if (!label) return;
+    checkbox.addEventListener("change", () => {
+      label.classList.toggle("is-selected", checkbox.checked);
+    });
+  });
+
+  // Edit profile button focuses Full name field smoothly
+  const editFocusBtn = document.querySelector("[data-edit-profile-focus]");
+  const fullNameInput = document.getElementById("id_full_name");
+  if (editFocusBtn && fullNameInput) {
+    editFocusBtn.addEventListener("click", () => {
+      fullNameInput.scrollIntoView({ behavior: "smooth", block: "center" });
+      fullNameInput.focus();
+    });
+  }
 
   // Mobile sidebar drawer toggle
   const menuBtn = document.querySelector("[data-sidebar-toggle]");

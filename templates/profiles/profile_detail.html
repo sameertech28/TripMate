@@ -1,12 +1,12 @@
 {% extends "layouts/app_shell.html" %}
 
 {% block app_content %}
-<article class="tm-card tm-panel" style="max-width: 720px;">
-  <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px;">
-    <span class="tm-avatar tm-avatar--lg">{{ profile_dto.initials }}</span>
+<section class="tm-card tm-profile-hero" aria-label="Public profile overview">
+  <div class="tm-profile-hero__main">
+    <span class="tm-avatar tm-avatar--xl">{{ profile_dto.initials }}</span>
     <div>
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <h2 style="font-size:28px;">{{ profile_dto.display_name }}</h2>
+      <h2 class="tm-profile-hero__name">{{ profile_dto.display_name }}</h2>
+      <div class="tm-profile-hero__meta">
         {% if profile_dto.is_verified %}
         <span class="tm-badge tm-badge--verified">
           {% include "partials/_icon.html" with name="shield" size=14 %}
@@ -15,17 +15,109 @@
         {% else %}
         <span class="tm-badge tm-badge--warn">Pending verification</span>
         {% endif %}
+        <span>{{ profile_dto.role_label }}, joined {{ profile_dto.joined_label }}</span>
+        <span>&middot; @{{ profile_dto.username }}</span>
       </div>
-      <div style="font-size:14px; color:var(--tm-muted-text);">
-        @{{ profile_dto.username }} &middot; {{ profile_dto.role_label }} &middot; /u/{{ profile_dto.slug }}/
+
+      <div class="tm-profile-stats">
+        <div>
+          <div class="tm-profile-stat__val">{{ profile_dto.trust_score }}</div>
+          <div class="tm-profile-stat__label">Trust score</div>
+        </div>
+        <div>
+          <div class="tm-profile-stat__val">{{ profile_dto.rating_count }}</div>
+          <div class="tm-profile-stat__label">Ratings</div>
+        </div>
+        <div>
+          <div class="tm-profile-stat__val">{{ profile_dto.trips_count }}</div>
+          <div class="tm-profile-stat__label">Trips</div>
+        </div>
       </div>
     </div>
   </div>
 
-  <p style="font-size:15px; color:var(--tm-muted-text); margin-bottom:24px;">
-    Trust score: <strong>{{ profile_dto.trust_score }} of 5</strong> ({{ profile_dto.rating_count }} ratings).
-  </p>
+  <div class="tm-profile-hero__actions">
+    {% if is_own_profile %}
+    <a href="{% url 'profiles:my_profile' %}" class="tm-btn tm-btn--secondary tm-btn--sm">Edit profile</a>
+    {% else %}
+    <a href="{{ home_url }}" class="tm-btn tm-btn--secondary tm-btn--sm">Back to dashboard</a>
+    {% endif %}
+  </div>
+</section>
 
-  <a href="{{ home_url }}" class="tm-btn tm-btn--primary">Back to dashboard</a>
-</article>
+<div class="tm-profile-grid">
+  <article class="tm-card tm-panel">
+    <div class="tm-panel__head">
+      <h3 class="tm-panel__title">About {{ profile_dto.display_name }}</h3>
+    </div>
+
+    <div style="margin-bottom:22px;">
+      <div class="tm-label" style="margin-bottom:6px;">Bio</div>
+      <p style="font-size:15px; color:var(--tm-muted-text); line-height:1.6;">
+        {% if profile_dto.bio %}{{ profile_dto.bio }}{% else %}No bio added yet.{% endif %}
+      </p>
+    </div>
+
+    <div class="tm-form-row-2" style="margin-bottom:22px;">
+      {% if profile_dto.role == "TRAVELLER" %}
+      <div>
+        <div class="tm-label" style="margin-bottom:4px;">Travel style</div>
+        <div style="font-size:15px;">{{ profile_dto.travel_style_label }}</div>
+      </div>
+      {% endif %}
+      <div>
+        <div class="tm-label" style="margin-bottom:4px;">Home city</div>
+        <div style="font-size:15px;">
+          {% if profile_dto.home_city %}{{ profile_dto.home_city }}{% else %}Not specified{% endif %}
+        </div>
+      </div>
+    </div>
+
+    {% if profile_dto.role == "TRAVELLER" %}
+    <div>
+      <div class="tm-label" style="margin-bottom:8px;">Interests</div>
+      <div class="tm-chip-group">
+        {% for interest in profile_dto.interests %}
+          {% if interest.selected %}
+          <span class="tm-chip is-selected tm-chip--readonly">{{ interest.name }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </article>
+
+  <div class="tm-profile-side">
+    <article class="tm-card tm-panel">
+      <div class="tm-panel__head" style="margin-bottom:14px;">
+        <h3 class="tm-panel__title">Verification</h3>
+      </div>
+
+      {% if profile_dto.is_verified %}
+      <span class="tm-badge tm-badge--ok" style="margin-bottom:14px;">Verified</span>
+      <p style="font-size:14px; color:var(--tm-muted-text); line-height:1.55;">
+        Identity verified by a TripMate administrator.
+      </p>
+      {% else %}
+      <span class="tm-badge tm-badge--warn" style="margin-bottom:14px;">Not verified yet</span>
+      <p style="font-size:14px; color:var(--tm-muted-text); line-height:1.55;">
+        This account has not completed admin verification yet.
+      </p>
+      {% endif %}
+    </article>
+
+    <article class="tm-card tm-panel">
+      <div class="tm-panel__head" style="margin-bottom:14px;">
+        <h3 class="tm-panel__title">Recent ratings</h3>
+      </div>
+
+      <div class="tm-empty-state" style="padding:18px 8px;">
+        <h4>No ratings yet</h4>
+        <p style="font-size:13.5px;">
+          Revealed ratings from completed trips will appear here.
+        </p>
+      </div>
+    </article>
+  </div>
+</div>
 {% endblock %}

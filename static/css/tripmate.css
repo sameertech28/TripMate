@@ -1235,6 +1235,164 @@ p {
   cursor: pointer;
 }
 
+/* ==========================================================================
+   18 Profile
+   ========================================================================== */
+.tm-avatar--xl {
+  width: 104px;
+  height: 104px;
+  font-size: 36px;
+}
+
+.tm-textarea {
+  width: 100%;
+  min-height: 110px;
+  padding: 12px 14px;
+  background-color: var(--tm-surface);
+  border: 1.25px solid var(--tm-border-input);
+  border-radius: var(--radius-field);
+  color: var(--tm-brown);
+  font-size: 15px;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+
+.tm-textarea:focus {
+  border-color: var(--tm-baby-blue-base);
+  border-width: 2px;
+  padding: 11px 13px;
+}
+
+.tm-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236F5748' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+  cursor: pointer;
+}
+
+.tm-profile-hero {
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.tm-profile-hero__main {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.tm-profile-hero__name {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.tm-profile-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--tm-muted-text);
+  margin-bottom: 18px;
+}
+
+.tm-profile-stats {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.tm-profile-stat__val {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.tm-profile-stat__label {
+  font-size: 12px;
+  color: var(--tm-muted-text);
+  margin-top: 2px;
+}
+
+.tm-profile-hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.tm-profile-grid {
+  display: grid;
+  grid-template-columns: 1.95fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.tm-profile-side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tm-form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tm-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.tm-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: var(--radius-chip);
+  background-color: var(--tm-surface);
+  border: 1.25px solid var(--tm-border-input);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--tm-brown);
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.tm-chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tm-chip.is-selected {
+  background-color: var(--tm-blue-tint);
+  border-color: var(--tm-baby-blue-base);
+}
+
+.tm-chip--readonly {
+  cursor: default;
+}
+
+.tm-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
 /* --------------------------------------------------------------------------
    Responsive Breakpoints
    -------------------------------------------------------------------------- */
@@ -1254,7 +1412,8 @@ p {
   .tm-dark-banner {
     grid-template-columns: 1fr;
   }
-  .tm-home-panels {
+  .tm-home-panels,
+  .tm-profile-grid {
     grid-template-columns: 1fr;
   }
   .tm-kpi-grid--4 {
@@ -1295,8 +1454,19 @@ p {
   .tm-search-pill {
     display: none;
   }
-  .tm-kpi-grid {
+  .tm-kpi-grid,
+  .tm-form-row-2 {
     grid-template-columns: 1fr;
+  }
+  .tm-profile-hero {
+    flex-direction: column;
+  }
+  .tm-profile-hero__main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .tm-profile-hero__actions {
+    align-items: flex-start;
   }
   .tm-steps-grid,
   .tm-features-grid,
