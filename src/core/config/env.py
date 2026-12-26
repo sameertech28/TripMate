@@ -6,7 +6,7 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
-from urllib.parse import parse_qs, unquote, urlparse
+from urllib.parse import parse_qsl, unquote, urlparse
 
 from decouple import Config, RepositoryEnv
 from django.core.exceptions import ImproperlyConfigured
@@ -109,11 +109,17 @@ def load_env_config() -> EnvConfig:
 
     raw_hosts = _get_raw("ALLOWED_HOSTS", file_config, "localhost,127.0.0.1") or ""
     allowed_hosts = _split_csv(raw_hosts)
+    render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "").strip()
+    if render_host and render_host not in allowed_hosts:
+        allowed_hosts.append(render_host)
     if not allowed_hosts:
         raise ImproperlyConfigured("ALLOWED_HOSTS must contain at least one host.")
 
     raw_origins = _get_raw("CSRF_TRUSTED_ORIGINS", file_config, "") or ""
     csrf_trusted_origins = _split_csv(raw_origins)
+    render_url = os.environ.get("RENDER_EXTERNAL_URL", "").strip()
+    if render_url and render_url not in csrf_trusted_origins:
+        csrf_trusted_origins.append(render_url)
 
     raw_db_url = _get_raw("DATABASE_URL", file_config, "") or ""
     database_url = raw_db_url.strip()
@@ -179,10 +185,9 @@ def parse_database_url(database_url: str, base_dir: Path) -> dict[str, Any]:
             "CONN_MAX_AGE": 600,
         }
 
-        query_params = parse_qs(parsed.query)
-        ssl_modes = query_params.get("sslmode")
-        if ssl_modes:
-            config["OPTIONS"] = {"sslmode": ssl_modes[0]}
+        query_options = dict(parse_qsl(parsed.query))
+        if query_options:
+            config["OPTIONS"] = query_options
 
         return config
 

@@ -13,6 +13,9 @@ ALLOWED_HOSTS = env.allowed_hosts
 if env.csrf_trusted_origins:
     CSRF_TRUSTED_ORIGINS = env.csrf_trusted_origins
 
+if not DEBUG:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
