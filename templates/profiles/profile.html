@@ -1,0 +1,214 @@
+{% extends "layouts/app_shell.html" %}
+
+{% block app_content %}
+<section class="tm-card tm-profile-hero" aria-label="Profile overview">
+  <div class="tm-profile-hero__main">
+    <span class="tm-avatar tm-avatar--xl">{{ profile_dto.initials }}</span>
+    <div>
+      <h2 class="tm-profile-hero__name">{{ profile_dto.display_name }}</h2>
+      <div class="tm-profile-hero__meta">
+        {% if profile_dto.is_verified %}
+        <span class="tm-badge tm-badge--verified">
+          {% include "partials/_icon.html" with name="shield" size=14 %}
+          Verified
+        </span>
+        {% else %}
+        <span class="tm-badge tm-badge--warn">Pending verification</span>
+        {% endif %}
+        <span>{{ profile_dto.role_label }}, joined {{ profile_dto.joined_label }}</span>
+      </div>
+
+      <div class="tm-profile-stats">
+        <div>
+          <div class="tm-profile-stat__val">{{ profile_dto.trust_score }}</div>
+          <div class="tm-profile-stat__label">Trust score</div>
+        </div>
+        <div>
+          <div class="tm-profile-stat__val">{{ profile_dto.rating_count }}</div>
+          <div class="tm-profile-stat__label">Ratings</div>
+        </div>
+        <div>
+          <div class="tm-profile-stat__val">{{ profile_dto.trips_count }}</div>
+          <div class="tm-profile-stat__label">Trips</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tm-profile-hero__actions">
+    <button type="button" class="tm-btn tm-btn--secondary tm-btn--sm" data-edit-profile-focus>
+      Edit profile
+    </button>
+    <a href="{% url 'profiles:profile_detail' slug=profile_dto.slug %}" style="font-size:13px; color:var(--tm-muted-text); text-decoration:underline;">
+      View public profile
+    </a>
+  </div>
+</section>
+
+<div class="tm-profile-grid">
+  <article class="tm-card tm-panel">
+    <div class="tm-panel__head">
+      <h3 class="tm-panel__title">About you</h3>
+    </div>
+
+    {% if saved_success %}
+    <div class="tm-alert tm-alert--success" role="status">
+      Your profile changes have been saved.
+    </div>
+    {% endif %}
+
+    {% if general_error %}
+    <div class="tm-alert tm-alert--error" role="alert">{{ general_error }}</div>
+    {% endif %}
+
+    <form method="post" action="{% url 'profiles:my_profile' %}" novalidate>
+      {% csrf_token %}
+
+      <div class="tm-form-row-2">
+        <div class="tm-field">
+          <label for="id_full_name" class="tm-label">Full name</label>
+          <input
+            id="id_full_name"
+            name="full_name"
+            type="text"
+            class="tm-input {% if field_errors.full_name %}tm-input--error{% endif %}"
+            placeholder="Your display name"
+            value="{{ profile_dto.full_name }}"
+          >
+          {% if field_errors.full_name %}
+          <span class="tm-field__error">{{ field_errors.full_name }}</span>
+          {% endif %}
+        </div>
+
+        <div class="tm-field">
+          <label for="id_phone" class="tm-label">Phone</label>
+          <input
+            id="id_phone"
+            name="phone"
+            type="text"
+            class="tm-input {% if field_errors.phone %}tm-input--error{% endif %}"
+            placeholder="+977 98XXXXXXXX"
+            value="{{ profile_dto.phone }}"
+          >
+          {% if field_errors.phone %}
+          <span class="tm-field__error">{{ field_errors.phone }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="tm-field">
+        <label for="id_bio" class="tm-label">Bio</label>
+        <textarea
+          id="id_bio"
+          name="bio"
+          class="tm-textarea {% if field_errors.bio %}tm-input--error{% endif %}"
+          placeholder="Tell other travellers about your travel style, background, and what you enjoy."
+        >{{ profile_dto.bio }}</textarea>
+        {% if field_errors.bio %}
+        <span class="tm-field__error">{{ field_errors.bio }}</span>
+        {% endif %}
+      </div>
+
+      <div class="tm-form-row-2">
+        {% if profile_dto.role == "TRAVELLER" %}
+        <div class="tm-field">
+          <label for="id_travel_style" class="tm-label">Travel style</label>
+          <select
+            id="id_travel_style"
+            name="travel_style"
+            class="tm-input tm-select {% if field_errors.travel_style %}tm-input--error{% endif %}"
+          >
+            {% for style in travel_styles %}
+            <option value="{{ style.value }}" {% if profile_dto.travel_style == style.value %}selected{% endif %}>
+              {{ style.label }}
+            </option>
+            {% endfor %}
+          </select>
+          {% if field_errors.travel_style %}
+          <span class="tm-field__error">{{ field_errors.travel_style }}</span>
+          {% endif %}
+        </div>
+        {% else %}
+        <input type="hidden" name="travel_style" value="{{ profile_dto.travel_style }}">
+        {% endif %}
+
+        <div class="tm-field">
+          <label for="id_home_city" class="tm-label">Home city</label>
+          <input
+            id="id_home_city"
+            name="home_city"
+            type="text"
+            class="tm-input {% if field_errors.home_city %}tm-input--error{% endif %}"
+            placeholder="e.g. Kathmandu, Pokhara, Biratnagar"
+            value="{{ profile_dto.home_city }}"
+          >
+          {% if field_errors.home_city %}
+          <span class="tm-field__error">{{ field_errors.home_city }}</span>
+          {% endif %}
+        </div>
+      </div>
+
+      {% if profile_dto.role == "TRAVELLER" %}
+      <div class="tm-field" style="margin-top:8px;">
+        <span class="tm-label">Interests</span>
+        <div class="tm-chip-group" role="group" aria-label="Travel interests">
+          {% for interest in profile_dto.interests %}
+          <label class="tm-chip {% if interest.selected %}is-selected{% endif %}" data-chip-toggle>
+            <input
+              type="checkbox"
+              name="interests"
+              value="{{ interest.slug }}"
+              {% if interest.selected %}checked{% endif %}
+            >
+            <span>{{ interest.name }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        {% if field_errors.interests %}
+        <span class="tm-field__error">{{ field_errors.interests }}</span>
+        {% endif %}
+      </div>
+      {% endif %}
+
+      <div class="tm-form-actions">
+        <button type="submit" class="tm-btn tm-btn--primary tm-btn--lg">
+          Save changes
+        </button>
+      </div>
+    </form>
+  </article>
+
+  <div class="tm-profile-side">
+    <article class="tm-card tm-panel">
+      <div class="tm-panel__head" style="margin-bottom:14px;">
+        <h3 class="tm-panel__title">Verification</h3>
+      </div>
+
+      {% if profile_dto.is_verified %}
+      <span class="tm-badge tm-badge--ok" style="margin-bottom:14px;">Verified</span>
+      <p style="font-size:14px; color:var(--tm-muted-text); line-height:1.55;">
+        Your account is verified. You can post, join groups, list services, and make bookings.
+      </p>
+      {% else %}
+      <span class="tm-badge tm-badge--warn" style="margin-bottom:14px;">Not verified yet</span>
+      <p style="font-size:14px; color:var(--tm-muted-text); line-height:1.55;">
+        Until an admin reviews and approves your ID or business document, posting, listing, and booking remain locked.
+      </p>
+      {% endif %}
+    </article>
+
+    <article class="tm-card tm-panel">
+      <div class="tm-panel__head" style="margin-bottom:14px;">
+        <h3 class="tm-panel__title">Recent ratings</h3>
+      </div>
+
+      <div class="tm-empty-state" style="padding:18px 8px;">
+        <h4>No ratings yet</h4>
+        <p style="font-size:13.5px;">
+          Two-way ratings appear here once you complete a paid booking and both sides submit feedback.
+        </p>
+      </div>
+    </article>
+  </div>
+</div>
+{% endblock %}

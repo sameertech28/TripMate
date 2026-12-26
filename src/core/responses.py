@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass, is_dataclass
+import json
 from typing import Any, Generic, TypeVar
 
-from django.http import JsonResponse
+from django.http import HttpRequest, JsonResponse
 
 T = TypeVar("T")
 
@@ -97,3 +98,28 @@ def json_error(
     )
     payload = envelope.to_dict()
     return JsonResponse(payload, status=status_code)
+
+
+def parse_json_body(request: HttpRequest) -> dict[str, Any]:
+    if not request.body:
+        return {}
+    try:
+        parsed = json.loads(request.body.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError):
+        return {}
+    if isinstance(parsed, dict):
+        return parsed
+    return {}
+
+
+def extract_field_errors(exc: Exception) -> dict[str, str]:
+    details = getattr(exc, "details", None)
+    if not isinstance(details, dict):
+        return {}
+    raw_fields = details.get("fields")
+    if not isinstance(raw_fields, dict):
+        return {}
+    cleaned: dict[str, str] = {}
+    for key, value in raw_fields.items():
+        cleaned[str(key)] = str(value)
+    return cleaned
